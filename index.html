@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ই-নামজারি সেবা — নামজারি আবেদনের তথ্য প্রস্তুত ও নির্দেশনা">
+<title>ই-নামজারি সেবা</title>
+<style>
+:root{--green:#087b55;--dark:#12352b;--muted:#63756e;--line:#dce8e2;--bg:#f4f8f6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#18352b}
+header{background:linear-gradient(120deg,#07583f,#0c8b60);color:white;padding:26px 18px}
+.wrap{max-width:980px;margin:auto}.brand{font-size:25px;font-weight:800}.sub{opacity:.9;margin-top:5px}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}nav a{color:white;text-decoration:none;font-size:14px}
+main{padding:24px 16px}.hero,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 22px #12352b0a}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:20px;margin:0 0 16px}.muted{color:var(--muted);line-height:1.7}
+.notice{background:#fff8e7;border:1px solid #f0d99b;padding:13px 15px;border-radius:12px;color:#624b12;line-height:1.65;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:650}input,select,textarea{width:100%;border:1px solid #cbd9d2;border-radius:9px;padding:12px;font:inherit;background:#fff;color:#18352b}
+textarea{min-height:85px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e8f2ed;color:#14563e}button:disabled{opacity:.5;cursor:not-allowed}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#f4f8f6;border-radius:12px;padding:14px}.step b{display:block;margin-bottom:5px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
+.small{font-size:12px;color:var(--muted)}#preview{display:none;white-space:pre-wrap;background:#f8fbf9;padding:16px;border:1px dashed #9bb9aa;border-radius:10px;line-height:1.8}
+@media(max-width:650px){.grid,.steps{grid-template-columns:1fr}.brand{font-size:21px}.hero,.panel{padding:17px}}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:white}main{padding:0}.panel,.hero{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">⚖️ ই-নামজারি সেবা</div>
+  <div class="sub">নামজারি আবেদনের তথ্য প্রস্তুত ও সরকারি প্রক্রিয়া সম্পর্কে সহায়তা</div>
+  <nav><a href="#form">আবেদন প্রস্তুত</a><a href="#process">আবেদনের ধাপ</a><a href="#official">সরকারি পোর্টাল</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <h1>জমির নামজারি আবেদন প্রস্তুত করুন</h1>
+  <p class="muted">প্রয়োজনীয় তথ্য এক জায়গায় সাজিয়ে নিন। ফরম পূরণ শেষে একটি প্রিন্টযোগ্য খসড়া তৈরি হবে, যা দেখে সরকারি পোর্টালে নিজে আবেদন করতে পারবেন অথবা অনুমোদিত সহায়তা নিতে পারবেন।</p>
+  <div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি বেসরকারি সহায়ক ওয়েবসাইট; সরকারি ওয়েবসাইট নয়। Vercel শুধু ওয়েবসাইট হোস্ট করবে। সরকারি পোর্টালে সরাসরি আবেদন জমা দেওয়ার সুবিধা এখনো সংযুক্ত নয়। কোনো সরকারি অনুমোদন বা API ছাড়া স্বয়ংক্রিয় জমা, পরিচয় যাচাই বা আবেদন নম্বর তৈরি করা হবে না।</div>
+</section>
+<section class="panel" id="form">
+<h2>১. আবেদনকারীর তথ্য</h2>
+<form id="application">
+<div class="grid">
+<div class="field"><label for="name">আবেদনকারীর পূর্ণ নাম *</label><input id="name" required autocomplete="name"></div>
+<div class="field"><label for="phone">মোবাইল নম্বর *</label><input id="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label for="identity">পরিচয়পত্রের ধরন</label><select id="identity"><option value="জাতীয় পরিচয়পত্র">জাতীয় পরিচয়পত্র</option><option value="জন্ম নিবন্ধন">জন্ম নিবন্ধন</option><option value="পাসপোর্ট">পাসপোর্ট</option></select></div>
+<div class="field"><label for="idnumber">পরিচয়পত্র নম্বর</label><input id="idnumber" autocomplete="off" placeholder="শুধু প্রয়োজন হলে পূরণ করুন"></div>
+<div class="field"><label for="father">পিতা/স্বামীর নাম</label><input id="father"></div>
+<div class="field"><label for="mother">মাতার নাম</label><input id="mother"></div>
+<div class="field full"><label for="address">বর্তমান ঠিকানা *</label><textarea id="address" required></textarea></div>
+</div>
+<h2 style="margin-top:26px">২. জমির বিবরণ</h2>
+<div class="grid">
+<div class="field"><label for="division">বিভাগ</label><input id="division" placeholder="যেমন: সিলেট"></div>
+<div class="field"><label for="district">জেলা</label><input id="district"></div>
+<div class="field"><label for="upazila">উপজেলা/থানা</label><input id="upazila"></div>
+<div class="field"><label for="mouza">মৌজার নাম</label><input id="mouza"></div>
+<div class="field"><label for="jl">জে.এল. নম্বর</label><input id="jl"></div>
+<div class="field"><label for="khatian">খতিয়ান নম্বর</label><input id="khatian"></div>
+<div class="field"><label for="dag">দাগ নম্বর</label><input id="dag"></div>
+<div class="field"><label for="land">জমির পরিমাণ</label><input id="land" placeholder="যেমন: ১০ শতক"></div>
+<div class="field full"><label for="deed">দলিল নম্বর ও তারিখ / মালিকানা পাওয়ার বিবরণ</label><textarea id="deed"></textarea></div>
+<div class="field full"><label for="notes">অতিরিক্ত তথ্য</label><textarea id="notes"></textarea></div>
+</div>
+<div class="notice">গোপনীয়তা: এই প্রাথমিক সংস্করণে ফরমের তথ্য কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। সংবেদনশীল পরিচয় নম্বর অপ্রয়োজনে দেবেন না। আপলোড সুবিধা এখনো চালু নয়।</div>
+<div class="actions no-print"><button type="submit">আবেদনের খসড়া তৈরি</button><button type="reset" class="secondary">ফরম মুছুন</button></div>
+</form>
+</section>
+<section class="panel" id="draft" style="display:none">
+<h2>আবেদনের তথ্যের খসড়া</h2><div id="preview"></div>
+<div class="actions no-print"><button onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button><button class="secondary" onclick="document.getElementById('draft').style.display='none'">বন্ধ করুন</button></div>
+<p class="small">এটি কেবল তথ্যের খসড়া; সরকারি আবেদন ফরম বা জমা দেওয়ার প্রমাণ নয়।</p>
+</section>
+<section class="panel" id="process">
+<h2>আবেদনের সাধারণ ধাপ</h2>
+<div class="steps">
+<div class="step"><b>১. তথ্য প্রস্তুত</b><span class="muted">আবেদনকারী ও জমির তথ্য সঠিকভাবে সংগ্রহ করুন।</span></div>
+<div class="step"><b>২. কাগজপত্র যাচাই</b><span class="muted">দলিল, খতিয়ান ও প্রযোজ্য সহায়ক নথি প্রস্তুত রাখুন।</span></div>
+<div class="step"><b>৩. সরকারি পোর্টালে আবেদন</b><span class="muted">সরকারি নির্দেশনা অনুসরণ করে আবেদন জমা ও ফি পরিশোধ করুন।</span></div>
+</div>
+</section>
+<section class="panel" id="official">
+<h2>সরকারি ই-নামজারি পোর্টাল</h2>
+<p class="muted">সরকারি আবেদন, ফি, প্রয়োজনীয় কাগজপত্র ও আবেদনের অবস্থা সম্পর্কে সর্বশেষ তথ্য সরকারি পোর্টাল থেকেই নিশ্চিত করুন।</p>
+<a href="https://mutation.land.gov.bd/" target="_blank" rel="noopener" style="color:#087b55;font-weight:700">mutation.land.gov.bd খুলুন ↗</a>
+</section>
+</main>
+<footer>ই-নামজারি সেবা · বেসরকারি আবেদন-সহায়ক উদ্যোগ · সরকারি কর্তৃপক্ষের সঙ্গে অনুমোদিত সংযোগ নয়</footer>
+<script>
+const form=document.getElementById('application');
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ const labels=[['আবেদনকারীর নাম','name'],['মোবাইল নম্বর','phone'],['পরিচয়পত্রের ধরন','identity'],['পরিচয়পত্র নম্বর','idnumber'],['পিতা/স্বামীর নাম','father'],['মাতার নাম','mother'],['ঠিকানা','address'],['বিভাগ','division'],['জেলা','district'],['উপজেলা/থানা','upazila'],['মৌজা','mouza'],['জে.এল. নম্বর','jl'],['খতিয়ান নম্বর','khatian'],['দাগ নম্বর','dag'],['জমির পরিমাণ','land'],['দলিল/মালিকানা বিবরণ','deed'],['অতিরিক্ত তথ্য','notes']];
+ let out='ই-নামজারি সেবা — আবেদন প্রস্তুতির খসড়া\\nতারিখ: '+new Date().toLocaleDateString('bn-BD')+'\\n\\n';
+ labels.forEach(([label,id])=>{const v=document.getElementById(id).value.trim();if(v)out+=label+': '+v+'\\n';});
+ out+='\\nঘোষণা: এটি সরকারি আবেদন বা জমা দেওয়ার রসিদ নয়। সরকারি পোর্টালে তথ্য যাচাই করে আবেদন সম্পন্ন করুন।';
+ document.getElementById('preview').textContent=out;
+ document.getElementById('draft').style.display='block';
+ document.getElementById('draft').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body></html>
